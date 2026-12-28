@@ -28,12 +28,13 @@ jobs:
             if [ -n "$inner" ]; then src=$(dirname "$inner"); fi
           fi
           cp -a "$src"/. _site/
+          grep -rlI 'netlify.app' _site | xargs -r sed -i "s|https://[A-Za-z0-9.-]*netlify.app|https://bristonplay-debug.github.io/${{ github.event.repository.name }}|g"
           touch _site/.nojekyll
           find _site -maxdepth 3 -type f | sort
           test -f _site/msx/start.json
+          cat _site/msx/start.json
+          ! grep -rI 'netlify.app' _site
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
