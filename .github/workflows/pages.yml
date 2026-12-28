@@ -28,11 +28,13 @@ jobs:
             if [ -n "$inner" ]; then src=$(dirname "$inner"); fi
           fi
           cp -a "$src"/. _site/
-          grep -rlI 'netlify.app' _site | xargs -r sed -i "s|https://[A-Za-z0-9.-]*netlify.app|https://bristonplay-debug.github.io/${{ github.event.repository.name }}|g"
+          grep -rlI 'netlify.app' _site | xargs -r sed -i "s|https://[A-Za-z0-9.-]*netlify.app|https://s.bristonplay.top|g"
+          mkdir -p _site/msx
+          printf '%s' '{"name":"YWK Player","version":"1.0.0","parameter":"menu:https://s.bristonplay.top/msx/menu.json"}' > _site/msx/start.json
+          printf '%s' '{"name":"YWK Player","version":"1.0.0","headline":"YWK Player","menu":[{"icon":"play-arrow","label":"YWK Player","focus":true,"data":{"type":"pages","headline":"YWK Player","pages":[{"items":[{"type":"default","layout":"0,0,8,1","label":"Abrir YWK Player","action":"link:https://s.bristonplay.top/"}]}]}}]}' > _site/msx/menu.json
           touch _site/.nojekyll
-          find _site -maxdepth 3 -type f | sort
-          test -f _site/msx/start.json
-          cat _site/msx/start.json
+          cat _site/msx/start.json; echo
+          cat _site/msx/menu.json; echo
           ! grep -rI 'netlify.app' _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
